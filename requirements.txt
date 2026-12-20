@@ -34,3 +34,9 @@ urllib3>=2.8.0        # GHSA-8988-9cw3-xx77, GHSA-vxq7-64xx-v4gw, GHSA-gh4c-6fx4
 setuptools>=83.0.0    # GHSA-5rjg-fvgr-3xxf (CVE-2025-47273), GHSA-h35f-9h28-mq5c
 msgpack>=1.2.1        # GHSA-6v7p-g79w-8964 (CVE-2026-57585)
 certifi>=2026.10.19   # GHSA-6q48-6c7w-9gw2 (compromised emSign intermediates)
+
+# orjson has four unpatched flaws in every release up to 3.13.0, the newest
+# (CVE-2026-120506, -111182, -111186, -111189). langsmith, which arrives via
+# langchain-core, was the only thing that pulled it in; from 0.16.11 it
+# depends on meteorjson, Trail of Bits' fork, instead.
+langsmith>=0.16.11
